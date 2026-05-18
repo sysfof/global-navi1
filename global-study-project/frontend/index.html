@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="style.css">
+  <title>Global Study Navigator</title>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌍 Global Study Navigator</div>
+
+  <nav>
+    <a href="#universities">Университеты</a>
+    <a href="#test">Тест</a>
+    <a href="#ai">AI Mentor</a>
+    <a href="#pricing">Тарифы</a>
+    <a href="#account">Аккаунт</a>
+    
+    <div class="user-avatar-container">
+      <img src="https://cdn-icons-png.flaticon.com/512/3177/3177440.png" id="header-avatar" alt="Профиль" class="user-avatar">
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Найди своё будущее 🎓</h1>
+
+    <p>
+      Платформа для выбора профессии, университета и построения
+      персонального плана поступления.
+    </p>
+
+    <div class="buttons">
+  <a href="#universities" class="btn btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+    Найти университет
+  </a>
+
+  <a href="#test" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+    Пройти тест
+  </a>
+
+  <a href="#ai" class="btn btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+    AI помощник
+  </a>
+</div>
+  </div>
+</section>
+
+<section id="universities">
+
+  <h2 class="section-title">
+    🔎 Фильтр университетов
+  </h2>
+
+  <div class="filters">
+  <select id="filter-country" onchange="fetchUniversities()">
+    <option>Страна</option>
+    <option>Кыргызстан</option>
+    <option>Россия</option>
+    <option>Казахстан</option>
+  </select>
+
+  <select id="filter-budget" onchange="fetchUniversities()">
+    <option>Бюджет</option>
+    <option>До $1000</option>
+    <option>$1000 - $5000</option>
+    <option>$5000+</option>
+  </select>
+
+  <select id="filter-level" onchange="fetchUniversities()">
+    <option>После</option>
+    <option>9 класса</option>
+    <option>11 класса</option>
+  </select>
+
+  <select id="filter-scholarship" onchange="fetchUniversities()">
+    <option>Стипендия</option>
+    <option>Есть</option>
+    <option>Нет</option>
+  </select>
+
+  <select id="filter-type" onchange="fetchUniversities()">
+    <option>Тип</option>
+    <option>Колледж</option>
+    <option>Университет</option>
+  </select>
+</div>  
+
+  <div class="cards" id="universities-cards">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>КГТУ им. Раззакова</h3>
+        <p>📍 Бишкек, Кыргызстан</p>
+        <p>💰 Стоимость: $1000</p>
+        <p>🎓 Профессии: инженерия, IT, энергетика</p>
+        <button class="btn btn-secondary">
+            Подробнее
+          </button>
+
+          <button class="btn btn-primary">
+            Официальный сайт
+          </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=1200&auto=format&fit=crop" alt="МФТИ">
+      <div class="card-content">
+        <h3>МФТИ</h3>
+        <p>📍 Москва, Россия</p>
+        <p>💰 Стоимость: $5000</p>
+        <p>🎓 Профессии: AI, программирование</p>
+        <button class="btn btn-secondary">
+            Подробнее
+          </button>
+
+          <button class="btn btn-primary">
+            Официальный сайт
+          </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Кыргызско-Турецкий колледж</h3>
+        <p>📍 Бишкек</p>
+        <p>💰 $800</p>
+        <p>🎓 IT, бизнес, языки</p>
+        <button class="btn btn-secondary">
+            Подробнее
+          </button>
+
+          <button class="btn btn-primary">
+            Официальный сайт
+          </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>КазНУ им. Аль-Фараби</h3>
+        <p>📍 Алматы</p>
+        <p>💰 $3000</p>
+        <p>🎓 IT, экономика, юриспруденция</p>
+        <button class="btn btn-secondary">
+            Подробнее
+          </button>
+
+          <button class="btn btn-primary">
+            Официальный сайт
+          </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1567168544646-208fa5d408fb?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Политехнический колледж</h3>
+        <p>📍 Бишкек</p>
+        <p>💰 $600</p>
+        <p>🎓 механика, IT</p>
+        <button class="btn btn-secondary">
+            Подробнее
+          </button>
+
+          <button class="btn btn-primary">
+            Официальный сайт
+          </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1576495199011-eb94736d05d6?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Медицинский колледж</h3>
+        <p>📍 Ош</p>
+        <p>💰 $700</p>
+        <p>🎓 медицина</p>
+        
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="test">
+
+  <h2 class="section-title">
+    Тест профессий
+  </h2>
+
+  <div class="test-box">
+
+    <div class="question">
+      <h3>Что тебе больше нравится?</h3>
+        <select id="interest">
+        <option value="medicine">Помогать людям</option>
+        <option value="it">Создавать технологии</option>
+        <option value="business">Управлять и продавать</option>
+      </select>
+    </div>
+
+    <div class="question">
+      <h3>Любимый школьный предмет?</h3>
+
+      <select id="subject">
+        <option value="medicine">Биология</option>
+        <option value="it">Математика</option>
+        <option value="business">Экономика</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary" onclick="showResults()">
+      Показать результат
+    </button>
+
+    <div class="result" id="result">
+      <h3>📊 Результаты:</h3>
+
+      <p>🩺 Медицина — 85%</p>
+      <p>💻 IT — 70%</p>
+      <p>💼 Бизнес — 55%</p>
+
+      <br>
+
+      <h3>📊 Подкатегории:</h3>
+
+      <p>👨‍⚕️ Хирург — 90%</p>
+      <p>🦷 Стоматолог — 88%</p>
+      <p>🤱 Акушер — 80%</p>
+
+      <br>
+
+      <button class="btn btn-secondary">
+        Показать университеты
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="ai">
+<h2 class="section-title">
+    AI Study Mentor
+  </h2>
+  <div class="ai-box">
+    <p>
+      Премиум AI-наставник помогает выбрать профессию,
+      университет и план поступления.
+    </p>
+    <textarea id="aiInput"
+      placeholder="Например: Я не знаю куда поступать..."></textarea>
+    <button class="btn btn-primary" onclick="generateAI()">
+      Спросить AI
+    </button>
+    <div class="ai-response" id="aiResponse">
+      <h3>AI Recommendation:</h3>
+      <p>
+        На основе твоих интересов тебе подходит направление IT и AI.
+        Рекомендуем изучить программирование, английский язык
+        и подготовиться к IELTS.
+      </p>
+      <br>
+      <p>
+         Подходящие университеты:
+      </p>
+      <ul>
+        <li>Назарбаев Университет</li>
+        <li>КНУ им. Баласагына</li>
+        <li>МФТИ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+
+  <h2 class="section-title">
+    Платный доступ
+  </h2>
+
+  <div class="pricing">
+
+    <div class="price-card">
+      <h3>Бесплатно</h3>
+
+      <ul>
+        <li>✅ Фильтр университетов</li>
+        <li>✅ Тест профессий</li>
+        <li>✅ Базовая информация</li>
+      </ul>
+
+      <div class="pricing-card">
+  <a href="#account" onclick="selectTariff(0)" class="btn btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; width: 100%; max-width: 150px; margin: 0 auto;">
+    Начать
+  </a>
+</div>
+    </div>
+    <div class="price-card">
+      <h3>Premium</h3>
+
+      <ul>
+        <li>✅ AI персональный план</li>
+        <li>✅ Анализ профессий</li>
+        <li>✅ Рекомендации</li>
+        <li>✅ Шаги поступления</li>
+      </ul>
+
+      <div class="pricing-card">
+  <a href="#account" onclick="selectTariff(1)" class="btn btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; width: 100%; max-width: 200px; margin: 0 auto;">
+    Купить Premium
+  </a>
+</div>
+    </div>
+  </div>
+
+</section>
+
+<section id="account">
+  <h2 class="section-title">🔐 Личный аккаунт</h2>
+
+  <!-- Этот блок показывается, если пользователь НЕ вошел -->
+  <div class="account" id="auth-form">
+    <input type="text" id="auth-name" placeholder="Имя (только для регистрации)" /><br><br>
+    <input type="email" id="auth-email" placeholder="Email" /><br><br>
+    <input type="password" id="auth-password" placeholder="Пароль" /><br><br>
+    
+    <button class="btn btn-primary" onclick="handleRegister()">Зарегистрироваться</button>
+    <button class="btn btn-secondary" onclick="handleLogin()">Войти</button>
+  </div>
+
+  <!-- Этот блок изначально скрыт и покажется только после успешного входа -->
+  <div class="account" id="user-profile" style="display: none;">
+    <h3>Добро пожаловать, <span id="profile-name">Пользователь</span>! 👋</h3>
+    <p>Твой статус: <strong id="profile-status" style="color: green;">Обычный (Бесплатно)</strong></p>
+    <br>
+    <button class="btn btn-secondary" onclick="handleLogout()">Выйти из аккаунта</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Global Study Navigator — образовательная платформа нового поколения
+</footer>
+
+<script>
+  const BACKEND_URL = 'http://127.0.0.1:5000/api';
+
+  // 1. ФУНКЦИЯ ДЛЯ ТЕСТА ПРОФЕССИЙ (Запрос на Бэкенд)
+  async function showResults() {
+    const interest = document.getElementById("interest").value;
+    const subject = document.getElementById("subject").value;
+
+    try {
+      // Отправляем данные на Python сервер
+      const response = await fetch(`${BACKEND_URL}/test`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ interest: interest, subject: subject })
+      });
+      
+      const resultData = await response.json();
+
+      let resultHTML = `<h3>📊 Результаты:</h3>`;
+      for (let cat in resultData.categories) {
+        resultHTML += `<p>${cat} — ${resultData.categories[cat]}</p>`;
+      }
+
+      resultHTML += `<br><h3>📊 Подкатегории:</h3>`;
+      for (let sub in resultData.subcategories) {
+        resultHTML += `<p>${sub} — ${resultData.subcategories[sub]}</p>`;
+      }
+      
+      resultHTML += `<br><button class="btn btn-secondary">Показать университеты</button>`;
+
+      // Выводим результат на экран
+      const resultBox = document.getElementById("result");
+      resultBox.innerHTML = resultHTML;
+      resultBox.style.display = "block";
+
+    } catch (error) {
+      console.error("Ошибка соединения с бэкендом:", error);
+      alert("Не удалось связаться с сервером Python. Проверь, запущен ли app.py!");
+    }
+  }
+
+  // ==========================================
+  // LOGIC 3: AI МЕНТОР (СВЯЗКА С БЭКЕНДОМ)
+  // ==========================================
+  async function generateAI() {
+    const aiInput = document.getElementById("aiInput").value;
+    const aiResponseBlock = document.getElementById("aiResponse");
+
+    if (aiInput.trim() === "") {
+      alert("Сначала введи свой вопрос или расскажи о себе!");
+      return;
+    }
+
+    // Пока бэкенд думает, покажем красивый лоадер (статус загрузки)
+    aiResponseBlock.style.display = "block";
+    aiResponseBlock.innerHTML = "<h3> AI Mentor думает...</h3><p>Анализирую твой запрос и подбираю лучшие учебные заведения...</p>";
+
+    try {
+      const response = await fetch(`${BACKEND_URL}/ai/mentor`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: aiInput })
+      });
+      
+      const data = await response.json();
+
+      // Генерируем список вузов в формате HTML-списка (ul/li)
+      let vuzListHTML = "";
+      data.vuz_list.forEach(vuzName => {
+        vuzListHTML += `<li>🏫 ${vuzName}</li>`;
+      });
+
+      // Перезаписываем блок ответа реальными данными от ИИ
+      aiResponseBlock.innerHTML = `
+        <h3>Рекомендация AI-Наставника:</h3>
+        <p>${data.recommendation.replace(/\n/g, "<br>")}</p>
+        <br>
+        <p>🎯 <strong>Подходящие учебные заведения из нашей базы:</strong></p>
+        <ul>
+          ${vuzListHTML || "<li>Пока точных совпадений нет, посмотри общий список выше!</li>"}
+        </ul>
+      `;
+
+    } catch (error) {
+      console.error("Ошибка AI:", error);
+      aiResponseBlock.innerHTML = "<h3>❌ Ошибка</h3><p>Не удалось связаться с модулем AI. Проверь терминал бэкенда.</p>";
+    }
+  }
+</script>
+<script>
+// 3. ФУНКЦИЯ ДЛЯ ЗАГРУЗКИ И ФИЛЬТРАЦИИ УНИВЕРСИТЕТОВ
+async function fetchUniversities() {
+  // Собираем значения из всех селектов
+  const country = document.getElementById("filter-country").value;
+  const budget = document.getElementById("filter-budget").value;
+  const level = document.getElementById("filter-level").value;
+  const scholarship = document.getElementById("filter-scholarship").value;
+  const type = document.getElementById("filter-type").value;
+
+  // Формируем URL с параметрами (Query parameters)
+  const url = `${BACKEND_URL}/universities?country=${country}&budget=${budget}&level=${level}&scholarship=${scholarship}&type=${type}`;
+
+  try {
+    const response = await fetch(url);
+    const universities = await response.json();
+    
+    const cardsContainer = document.getElementById("universities-cards");
+    cardsContainer.innerHTML = ""; // Очищаем старые карточки перед отрисовкой новых
+
+    if (universities.length === 0) {
+      cardsContainer.innerHTML = "<p style='grid-column: 1/-1; text-align: center; font-size: 1.2rem; color: gray;'>Университеты по таким фильтрам не найдены 😢</p>";
+      return;
+    }
+
+    // Создаем карточку для каждого полученного вуза
+    universities.forEach(vuz => {
+      const cardHTML = `
+        <div class="card">
+          <img src="${vuz.img}" alt="${vuz.name}">
+          <div class="card-content">
+            <h3>${vuz.name}</h3>
+            <p>📍 ${vuz.city}, ${vuz.country}</p>
+            <p>💰 Стоимость: $${vuz.cost}</p>
+            <p>🎓 Профессии: ${vuz.professions}</p>
+            <button class="btn btn-secondary">Подробнее</button>
+            <button class="btn btn-primary">Официальный сайт</button>
+          </div>
+        </div>
+      `;
+      cardsContainer.insertAdjacentHTML('beforeend', cardHTML);
+    });
+
+  } catch (error) {
+    console.error("Ошибка при получении вузов:", error);
+  }
+}
+
+// Запускаем эту функцию один раз при загрузке страницы, 
+// чтобы пользователь сразу видел весь список вузов, когда заходит на сайт
+window.onload = function() {
+  fetchUniversities();
+};
+// ==========================================
+  // LOGIC 4: РЕГИСТРАЦИЯ, ВХОД И ВЫХОД + ТАРИФЫ
+  // ==========================================
+
+  // Переменная, которая хранит выбранный тариф (по умолчанию 0 - обычный)
+  let selectedPremiumStatus = 0;
+
+  // Функция, которая срабатывает при клике на кнопки тарифов
+  function selectTariff(status) {
+    selectedPremiumStatus = status;
+    if (status === 1) {
+      console.log("Пользователь выбрал тарификацию: Premium 💎");
+    } else {
+      console.log("Пользователь выбрал тарификацию: Бесплатно 🆓");
+    }
+  }
+
+  // Обновленная функция регистрации
+  async function handleRegister() {
+    const name = document.getElementById("auth-name").value;
+    const email = document.getElementById("auth-email").value;
+    const password = document.getElementById("auth-password").value;
+
+    try {
+      // Передаем в запросе поле is_premium
+      const response = await fetch(`${BACKEND_URL}/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          name: name, 
+          email: email, 
+          password: password,
+          is_premium: selectedPremiumStatus // <-- Передаем выбранный тариф!
+        })
+      });
+      const data = await response.json();
+
+      if (response.ok) {
+        alert(data.message);
+      } else {
+        alert(data.error);
+      }
+    } catch (error) {
+      alert("Ошибка при регистрации!");
+    }
+  }
+
+  // Функция входа
+  async function handleLogin() {
+    const email = document.getElementById("auth-email").value;
+    const password = document.getElementById("auth-password").value;
+
+    try {
+      const response = await fetch(`${BACKEND_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        document.getElementById("auth-form").style.display = "none";
+        document.getElementById("user-profile").style.display = "block";
+        document.getElementById("profile-name").innerText = data.name;
+        
+        // Проверяем статус из базы данных Python
+        if(data.isPremium) {
+            document.getElementById("profile-status").innerText = "Premium Кабинет 💎";
+            document.getElementById("profile-status").style.color = "gold";
+            
+            // Ставим премиальную аватарку с золотым свечением
+            document.getElementById("header-avatar").src = "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
+            document.getElementById("header-avatar").style.borderColor = "gold";
+        } else {
+            document.getElementById("profile-status").innerText = "Обычный (Бесплатно)";
+            document.getElementById("profile-status").style.color = "green";
+            
+            document.getElementById("header-avatar").src = "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
+            document.getElementById("header-avatar").style.borderColor = "#3b82f6"; // обычный синий
+        }
+        
+        alert(`Привет, ${data.name}! Вы успешно вошли.`);
+      } else {
+        alert(data.error);
+      }
+    } catch (error) {
+      alert("Ошибка при входе!");
+    }
+  }
+
+  // Функция выхода
+  function handleLogout() {
+    document.getElementById("auth-form").style.display = "block";
+    document.getElementById("user-profile").style.display = "none";
+    
+    document.getElementById("auth-name").value = "";
+    document.getElementById("auth-email").value = "";
+    document.getElementById("auth-password").value = "";
+
+    // Сбрасываем аватарку к дефолтному силуэту
+    document.getElementById("header-avatar").src = "https://cdn-icons-png.flaticon.com/512/3177/3177440.png";
+    document.getElementById("header-avatar").style.borderColor = "#3b82f6";
+    
+    // Сбрасываем выбранный тариф
+    selectedPremiumStatus = 0;
+  }
+</script>
+</body>
+</html>
